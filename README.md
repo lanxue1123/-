@@ -66,7 +66,29 @@ hvigorw assembleHap --mode module -p product=default --no-daemon
 entry/build/default/outputs/default/entry-default-unsigned.hap
 ```
 
-## 六、测试
+## 六、模拟器实测
+
+实测环境：HarmonyOS API 17 模拟器，分辨率 1260×2720，hdc 地址 `127.0.0.1:5555`。HAP 安装、EntryAbility 启动、剧情选择、手动存档/读档、结局图鉴、反诈手册和强制停止后的存档恢复均已实际操作通过。
+
+```powershell
+hdc install entry\build\default\outputs\default\entry-default-unsigned.hap
+hdc shell aa start -a EntryAbility -b com.jinlan.antifraudstory
+hdc shell aa force-stop com.jinlan.antifraudstory
+```
+
+| 主菜单 | 剧情播放 | 分支选项 |
+| --- | --- | --- |
+| <img src="docs/screenshots/01-menu.jpeg" width="240" alt="主菜单"> | <img src="docs/screenshots/02-story.jpeg" width="240" alt="剧情播放"> | <img src="docs/screenshots/03-choices.jpeg" width="240" alt="分支选项"> |
+
+| 手动存档槽 | 载入存档槽 | 强制停止后重启 |
+| --- | --- | --- |
+| <img src="docs/screenshots/09-save-panel.jpeg" width="240" alt="存档面板"> | <img src="docs/screenshots/10-load-panel.jpeg" width="240" alt="读档面板"> | <img src="docs/screenshots/12-restart-menu.jpeg" width="240" alt="重启后的主菜单"> |
+
+| 重启后恢复进度 | 反诈手册 | 结局图鉴 |
+| --- | --- | --- |
+| <img src="docs/screenshots/13-restored-after-restart.jpeg" width="240" alt="重启后恢复进度"> | <img src="docs/screenshots/07-handbook.jpeg" width="240" alt="反诈手册"> | <img src="docs/screenshots/08-endings.jpeg" width="240" alt="结局图鉴"> |
+
+## 七、测试
 
 执行本地单元测试：
 
@@ -84,7 +106,7 @@ hvigorw test --mode module -p product=default --no-daemon
 - 二周目真结局规则；
 - 全部剧情选项目标节点存在性检查。
 
-## 七、存档说明
+## 八、存档说明
 
 - `auto`：每次选择后自动写入。
 - `1`、`2`、`3`：玩家手动存档位。
@@ -92,7 +114,7 @@ hvigorw test --mode module -p product=default --no-daemon
 
 存档以 JSON 字符串形式写入 HarmonyOS Preferences，键名前缀为 `save_`。
 
-## 八、剧情素材
+## 九、剧情素材
 
 应用内封面、闺蜜、诈骗管家和反诈胜利插画均为本次项目生成的原创风格素材，位于：
 
@@ -100,6 +122,6 @@ hvigorw test --mode module -p product=default --no-daemon
 entry/src/main/resources/base/media/
 ```
 
-## 九、说明
+## 十、说明
 
 本项目为课程学习与反诈科普用途，剧情中的机构、人物、APP 和事件均为虚构夸张表达，不对应任何真实个人或平台。
