@@ -70,6 +70,8 @@ entry/build/default/outputs/default/entry-default-unsigned.hap
 
 实测环境：HarmonyOS API 17 模拟器，分辨率 1260×2720，hdc 地址 `127.0.0.1:5555`。HAP 安装、EntryAbility 启动、剧情选择、手动存档/读档、结局图鉴、反诈手册和强制停止后的存档恢复均已实际操作通过。
 
+实际运行录屏：[`docs/运行录屏.mp4`](docs/运行录屏.mp4)。模拟器系统未提供 `screenrecord`，该视频由 hdc 连续抓取真机画面帧合成，内容为主菜单、反诈手册、结局图鉴、剧情推进、分支选择和存档/读档面板的真实操作过程。
+
 ```powershell
 hdc install entry\build\default\outputs\default\entry-default-unsigned.hap
 hdc shell aa start -a EntryAbility -b com.jinlan.antifraudstory
